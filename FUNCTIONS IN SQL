@@ -1,0 +1,88 @@
+CREATE TABLE Employee (
+    EmployeeID     NUMBER PRIMARY KEY,
+    FirstName      VARCHAR2(20),
+    LastName       VARCHAR2(20),
+    Department     VARCHAR2(20),
+    Salary         NUMBER(10,2),
+    JoiningDate    DATE,
+    Email          VARCHAR2(50)
+);
+
+INSERT INTO Employee VALUES (1, 'John', 'Doe', 'IT', 50000, TO_DATE('2022-01-15','YYYY-MM-DD'), 'john.doe@example.com');
+INSERT INTO Employee VALUES (2, 'Jane', 'Smith', 'HR', 45000, TO_DATE('2021-03-10','YYYY-MM-DD'), 'jane.smith@example.com');
+INSERT INTO Employee VALUES (3, 'Mike', 'Brown', 'Sales', 48000, TO_DATE('2020-07-22','YYYY-MM-DD'), 'mike.brown@example.com');
+INSERT INTO Employee VALUES (4, 'Lisa', 'Taylor', 'Finance', 52000, TO_DATE('2019-11-05','YYYY-MM-DD'), 'lisa.taylor@example.com');
+INSERT INTO Employee VALUES (5, 'David', 'Wilson', 'IT', 47000, TO_DATE('2023-02-18','YYYY-MM-DD'), 'david.wilson@example.com');
+INSERT INTO Employee VALUES (6, 'Emma', 'Davis', 'HR', 43000, TO_DATE('2022-06-30','YYYY-MM-DD'), 'emma.davis@example.com');
+INSERT INTO Employee VALUES (7, 'Chris', 'Miller', 'Sales', 49000, TO_DATE('2021-09-12','YYYY-MM-DD'), 'chris.miller@example.com');
+INSERT INTO Employee VALUES (8, 'Sophia', 'Anderson', 'Finance', 51000, TO_DATE('2020-12-01','YYYY-MM-DD'), 'sophia.anderson@example.com');
+INSERT INTO Employee VALUES (9, 'Daniel', 'Thomas', 'IT', 46000, TO_DATE('2019-08-20','YYYY-MM-DD'), 'daniel.thomas@example.com');
+INSERT INTO Employee VALUES (10, 'Olivia', 'Jackson', 'HR', 44000, TO_DATE('2023-01-10','YYYY-MM-DD'), 'olivia.jackson@example.com');
+
+select * from Employee;
+
+select avg(Salary) as average_sal from Employee;
+select min(Salary) as min_sal from Employee;
+select max(Salary) as max_sal from Employee;
+select sum(Salary) as sum_sal from Employee;
+select count(Salary) as count_sal from Employee;
+
+select max(EmployeeID) from Employee;
+select avg(EmployeeID) from Employee;
+select min(EmployeeID) from Employee;
+select sum(EmployeeID) from Employee;
+select count(EmployeeID) from Employee;
+
+--character function
+select INITCAP('hey there whats up') from dual;
+
+SELECT 
+   INITCAP('bunty drinks sodaa') as bunty,
+  INITCAP('ramu drinks coke') as ramu,
+  INITCAP('asha drinks pepsi') as asha,
+  INITCAP('arya do not drink') as arya
+from dual;
+
+SELECT UPPER('yash') AS result FROM dual
+UNION
+SELECT LOWER('YASH') FROM dual
+UNION
+SELECT UPPER('jeet') FROM dual
+UNION
+SELECT LOWER('JEET') FROM dual;
+
+SELECT LTRIM('AKASH','AKA') AS L_TRIM FROM DUAL;
+SELECT RTRIM('SATYAJEET', 'JEET') AS R_TRIM FROM DUAL;
+SELECT LTRIM('        HELLO WORLD') FROM DUAL;
+SELECT RTRIM('HELLO WORLD        ') FROM DUAL;
+
+SELECT REPLACE('PICK AND PUCK','P','D') FROM DUAL;
+SELECT REPLACE('ANANT AMBANI', 'AMBANI', 'ADANI') FROM DUAL;
+SELECT REPLACE('I AM PASSIONATE ABOUT CARS', 'CARS', 'BIKES') FROM DUAL;
+SELECT REPLACE('SOSASSOASSS', 'O','H')FROM DUAL;
+-- TO CHAR FUNC.
+SELECT TO_CHAR(SYSDATE ,'MM-DD-YYYY') AS TODAY FROM DUAL;
+SELECT TO_CHAR(100, 'RN') AS ROMAN FROM DUAL;
+
+SELECT 
+  TO_CHAR(21,'RN') AS RN21,
+  TO_CHAR(22,'RN') AS RN22,
+  TO_CHAR(23,'RN') AS RN23,
+  TO_CHAR(24,'RN') AS RN24
+FROM DUAL;
+  
+-- TO NUMBERR FUNC
+SELECT TO_NUMBER('234455') FROM DUAL;
+SELECT TO_NUMBER('1,22,55,657', '9G99G99G999') FROM DUAL;
+
+SELECT TO_DATE('15,OCTOBER,1980') FROM DUAL;
+SELECT TO_DATE(SYSDATE) AS TODAY FROM DUAL;
+
+SELECT TO_DATE('26,JANUARY,1950','DD-MM-YYYY') FROM DUAL;
+SELECT TO_DATE('23,OCTOBER,2004') FROM DUAL;
+SELECT TO_DATE('OCTOBER,23, 2004','MM-DD-YYYY') FROM DUAL;
+
+SELECT CONCAT('BLUE','BERRY') FROM DUAL;
+SELECT CONCAT('COOL',27) AS NAME FROM DUAL;
+SELECT CONCAT('COOL','STUD','-',27) FROM DUAL;
+SELECT CONCAT(234,' ','RAGHU') FROM DUAL;
